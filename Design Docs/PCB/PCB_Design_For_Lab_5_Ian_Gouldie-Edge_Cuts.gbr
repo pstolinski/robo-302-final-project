@@ -1,0 +1,23 @@
+%TF.GenerationSoftware,KiCad,Pcbnew,10.0.7*%
+%TF.CreationDate,2026-11-20T12:14:08-06:00*%
+%TF.ProjectId,PCB_Design_For_Lab_5_Ian_Gouldie,5043425f-4465-4736-9967-6e5f466f725f,rev?*%
+%TF.SameCoordinates,Original*%
+%TF.FileFunction,Profile,NP*%
+%FSLAX46Y46*%
+G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
+G04 Created by KiCad (PCBNEW 10.0.7) date 2026-11-20 12:14:08*
+%MOMM*%
+%LPD*%
+G01*
+G04 APERTURE LIST*
+%TA.AperFunction,Profile*%
+%ADD10C,0.050000*%
+%TD*%
+G04 APERTURE END LIST*
+D10*
+X33500000Y-43500000D02*
+X73500000Y-43500000D01*
+X73500000Y-83500000D01*
+X33500000Y-83500000D01*
+X33500000Y-43500000D01*
+M02*
