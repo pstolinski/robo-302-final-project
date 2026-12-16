@@ -1,7 +1,8 @@
 #include <Arduino.h>
 #include "stepper.h"
 #include "solenoid.h"
-#include "linearActuator.h"
+// The linear actuator (Pull It) is broken, so this program does not use it.
+// linearActuator.h/.cpp are kept in case it gets replaced.
 
 // The three moves the robot can make
 #define BOP   1
@@ -39,8 +40,8 @@ void bop() {
 }
 
 void pull() {
-  linearActuator(PULL_PULLED_TARGET);  // pull the handle out
-  linearActuator(PULL_REST_TARGET);    // let it go back
+  // The actuator is broken, so the robot skips Pull It and just waits.
+  Serial.println("  (Pull It skipped: actuator out of service)");
 }
 
 void twist() {
@@ -78,17 +79,29 @@ void setup() {
   Serial.begin(115200);
   stepperInit();
   solenoidInit();
-  linearActuatorInit();
   pinMode(START_BUTTON, INPUT_PULLUP);
 
-  // Put the Pull It handle at its rest position
-  linearActuator(PULL_REST_TARGET);
   Serial.println("Ready. Press BOOT to play.");
+  Serial.println("Or type in the serial monitor: b = bop, t = twist, g = play game");
 }
 
 void loop() {
   // The button reads LOW when it is pressed
   if (digitalRead(START_BUTTON) == LOW) {
     playGame();
+  }
+
+  // Test one move at a time from the serial monitor
+  if (Serial.available() > 0) {
+    char c = Serial.read();
+    if (c == 'b') {
+      Serial.println("BOP");
+      bop();
+    } else if (c == 't') {
+      Serial.println("TWIST");
+      twist();
+    } else if (c == 'g') {
+      playGame();
+    }
   }
 }
