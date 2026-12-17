@@ -2,15 +2,13 @@
 #include "stepper.h"
 #include "solenoid.h"
 // The linear actuator (Pull It) is broken, so this program does not use it.
-// linearActuator.h/.cpp are kept in case it gets replaced.
 
 // The three moves the robot can make
 #define BOP   1
 #define PULL  2
 #define TWIST 3
 
-// The game: a guess for now. Change it once we record a real game.
-// The game starts with a PULL.
+// The game sequence
 int sequence[] = {
   PULL,
   BOP, TWIST, PULL, BOP, BOP,
@@ -18,15 +16,15 @@ int sequence[] = {
   BOP, TWIST, TWIST, PULL, BOP
 };
 
-// How many moves are in the list above (counted for us)
+// How many moves are in the list above
 int numMoves = sizeof(sequence) / sizeof(sequence[0]);
 
-// Timing in milliseconds (guesses, tune these on the real toy)
+// Timing in milliseconds
 #define START_WAIT  1500   // wait between the first moves
 #define SPEED_UP      50   // the wait gets this much shorter after each move
 #define MIN_WAIT     600   // the wait never gets shorter than this
 
-// Move settings (guesses, tune these on the real toy)
+// Move settings
 #define BOP_TIME     150   // how long the solenoid stays on (ms)
 #define TWIST_STEPS   50   // how far the stepper turns for one twist
 

@@ -11,7 +11,7 @@ void linearActuatorInit() {
 void linearActuator(int target) {
 	jrk.setTarget(target);
 
-	// stop once we're close to the target so it doesn't hunt
+	// stop once we're close to the target 
 	unsigned long start = millis();
 	while (abs(jrk.getScaledFeedback() - target) > POSITION_TOLERANCE && millis() - start < MOVE_TIMEOUT) {
 		delay(10);
